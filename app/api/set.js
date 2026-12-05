@@ -2,7 +2,6 @@
 import sql from "./db";
 
 export async function createGroup(name, personName, phoneNumber) {
-    try{
     const [person_id ,group_id]=await Promise.all([sql`
         INSERT INTO people (number)
             VALUES (${phoneNumber})
@@ -22,10 +21,8 @@ export async function createGroup(name, personName, phoneNumber) {
         values (${person_id[0].id}, ${personName}, ${group_id[0].id})
         returning invite
     `
+    
     return url
-} catch(error){
-    console.log(error)
-}
 }
 
 export async function addUser(group_id){
