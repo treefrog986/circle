@@ -1,7 +1,6 @@
 "use client"
 import Image from "next/image";
 import Button from '@mui/material/Button';
-import { createGroup } from "./api/set";
 import Link from "next/link";
 
 function Brand({ withName = true }) {
